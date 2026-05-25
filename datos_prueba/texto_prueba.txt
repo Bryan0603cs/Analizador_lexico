@@ -1,0 +1,2 @@
+La estudiante Ana tiene correo ana23@uq.edu.co, teléfono 3104567890, placa ABC123, código UQ-2026-001 y sitio https://www.uq.edu.co.
+También se pueden probar datos inválidos como ana@.com, 2104567890, ABC-123, UQ-26-001 y ftp://uq.edu.
