@@ -25,7 +25,7 @@ def es_letra_o_digito(c):
 
 
 # -------------------------------------------------------------
-# AFD 1: Placa vehicular colombiana simplificada
+# AFD 1: Placa vehicular
 # Patrón: LLLDDD, ejemplo ABC123
 # ER: [A-Z][A-Z][A-Z][0-9][0-9][0-9]
 # -------------------------------------------------------------
@@ -52,8 +52,8 @@ def validar_placa(w):
 
 
 # -------------------------------------------------------------
-# AFD 2: Teléfono colombiano simplificado
-# Patrón: 3 + 9 dígitos, ejemplo 3104567890
+# AFD 2: Teléfono colombiano
+# Patrón: inicia en 3 y tiene 10 dígitos
 # ER: 3[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]
 # -------------------------------------------------------------
 def validar_telefono(w):
@@ -88,45 +88,105 @@ def validar_telefono(w):
 
 # -------------------------------------------------------------
 # AFD 3: Fecha
-# Patrón: dd/mm/aaaa, ejemplo 15/05/2026
-# ER: [0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]
-# Se agrega una verificación sencilla de rangos: día 1-31 y mes 1-12.
+# Patrón: dd/mm/aaaa
+#
+# Reglas:
+# - Días 01 a 28 aceptan meses 01 a 12.
+# - Días 29 y 30 aceptan meses excepto 02.
+# - Día 31 acepta solo meses 01, 03, 05, 07, 08, 10 y 12.
+# - Año: cuatro dígitos.
+#
+# Este AFD corresponde al lenguaje regular definido en el documento.
+# No se valida año bisiesto; por tanto, 29/02 se rechaza.
 # -------------------------------------------------------------
 def validar_fecha(w):
     estado = "q0"
 
     for c in w:
-        if estado == "q0" and es_digito(c):
-            estado = "q1"
-        elif estado == "q1" and es_digito(c):
-            estado = "q2"
-        elif estado == "q2" and c == "/":
-            estado = "q3"
-        elif estado == "q3" and es_digito(c):
-            estado = "q4"
-        elif estado == "q4" and es_digito(c):
-            estado = "q5"
-        elif estado == "q5" and c == "/":
-            estado = "q6"
-        elif estado == "q6" and es_digito(c):
-            estado = "q7"
-        elif estado == "q7" and es_digito(c):
-            estado = "q8"
-        elif estado == "q8" and es_digito(c):
-            estado = "q9"
-        elif estado == "q9" and es_digito(c):
-            estado = "q10"
+        # Clasificación del día
+        if estado == "q0" and c == "0":
+            estado = "qD0"
+        elif estado == "qD0" and c in "123456789":
+            estado = "q28"
+
+        elif estado == "q0" and c == "1":
+            estado = "qD1"
+        elif estado == "qD1" and es_digito(c):
+            estado = "q28"
+
+        elif estado == "q0" and c == "2":
+            estado = "qD2"
+        elif estado == "qD2" and c in "012345678":
+            estado = "q28"
+        elif estado == "qD2" and c == "9":
+            estado = "q29"
+
+        elif estado == "q0" and c == "3":
+            estado = "qD3"
+        elif estado == "qD3" and c == "0":
+            estado = "q30"
+        elif estado == "qD3" and c == "1":
+            estado = "q31"
+
+        # Primera barra
+        elif estado == "q28" and c == "/":
+            estado = "qS28"
+        elif estado == "q29" and c == "/":
+            estado = "qSNoFeb"
+        elif estado == "q30" and c == "/":
+            estado = "qSNoFeb"
+        elif estado == "q31" and c == "/":
+            estado = "qS31"
+
+        # Meses para días 01 a 28: acepta 01 a 12
+        elif estado == "qS28" and c == "0":
+            estado = "qM28_0"
+        elif estado == "qM28_0" and c in "123456789":
+            estado = "qMesOK"
+
+        elif estado == "qS28" and c == "1":
+            estado = "qM28_1"
+        elif estado == "qM28_1" and c in "012":
+            estado = "qMesOK"
+
+        # Meses para días 29 y 30: acepta todos excepto 02
+        elif estado == "qSNoFeb" and c == "0":
+            estado = "qMNF_0"
+        elif estado == "qMNF_0" and c in "13456789":
+            estado = "qMesOK"
+
+        elif estado == "qSNoFeb" and c == "1":
+            estado = "qMNF_1"
+        elif estado == "qMNF_1" and c in "012":
+            estado = "qMesOK"
+
+        # Meses para día 31: acepta 01, 03, 05, 07, 08, 10 y 12
+        elif estado == "qS31" and c == "0":
+            estado = "qM31_0"
+        elif estado == "qM31_0" and c in "13578":
+            estado = "qMesOK"
+
+        elif estado == "qS31" and c == "1":
+            estado = "qM31_1"
+        elif estado == "qM31_1" and c in "02":
+            estado = "qMesOK"
+
+        # Segunda barra y lectura del año
+        elif estado == "qMesOK" and c == "/":
+            estado = "qY0"
+        elif estado == "qY0" and es_digito(c):
+            estado = "qY1"
+        elif estado == "qY1" and es_digito(c):
+            estado = "qY2"
+        elif estado == "qY2" and es_digito(c):
+            estado = "qY3"
+        elif estado == "qY3" and es_digito(c):
+            estado = "qY4"
+
         else:
             return False
 
-    if estado != "q10":
-        return False
-
-    dia = int(w[0:2])
-    mes = int(w[3:5])
-    anio = int(w[6:10])
-
-    return 1 <= dia <= 31 and 1 <= mes <= 12 and anio >= 1900
+    return estado == "qY4"
 
 
 # -------------------------------------------------------------
@@ -169,14 +229,7 @@ def validar_codigo(w):
 # -------------------------------------------------------------
 # AFD 5: Correo electrónico simplificado con dominio compuesto
 # Acepta: ana23@uq.edu y ana23@uq.edu.co
-# ER aproximada: [A-Za-z0-9._-]+@[A-Za-z][A-Za-z0-9-]*([.][A-Za-z][A-Za-z0-9-]*)+
-# Estados:
-# q0: inicio
-# q1: parte local o usuario
-# q2: se leyó @
-# q3: segmento de dominio antes de un punto
-# q4: se leyó punto, espera letra
-# q5: segmento de dominio después de un punto (estado final)
+# ER: [A-Z,a-z,0-9,.,_,-]+@[A-Z,a-z][A-Z,a-z,0-9,-]*(.[A-Z,a-z][A-Z,a-z,0-9,-]*)+
 # -------------------------------------------------------------
 def validar_correo(w):
     estado = "q0"
@@ -186,8 +239,6 @@ def validar_correo(w):
             estado = "q1"
 
         elif estado == "q1" and (es_letra_o_digito(c) or c in "._-"):
-            # Se permite punto, guion bajo o guion en la parte local.
-            # También se mantiene simple para el alcance académico.
             estado = "q1"
 
         elif estado == "q1" and c == "@":
@@ -219,8 +270,9 @@ def validar_correo(w):
 
 # -------------------------------------------------------------
 # AFD 6: URL simplificada con dominio compuesto
-# Acepta: http://uq.edu, https://www.uq.edu.co
-# ER aproximada: https?://[A-Za-z0-9][A-Za-z0-9-]*([.][A-Za-z][A-Za-z0-9-]*)+
+# Acepta: http://uq.edu, https://uq.edu, https://www.uq.edu.co
+# ER: http(s,ε)://[A-Z,a-z,0-9][A-Z,a-z,0-9,-]*(.[A-Z,a-z][A-Z,a-z,0-9,-]*)+
+# También: https?://[A-Z,a-z,0-9][A-Z,a-z,0-9,-]*(.[A-Z,a-z][A-Z,a-z,0-9,-]*)+
 # -------------------------------------------------------------
 def validar_url(w):
     estado = "q0"
@@ -234,28 +286,43 @@ def validar_url(w):
             estado = "q3"
         elif estado == "q3" and c == "p":
             estado = "q4"
+
+        # La s es opcional: http o https
         elif estado == "q4" and c == "s":
             estado = "q5"
         elif estado == "q4" and c == ":":
             estado = "q6"
         elif estado == "q5" and c == ":":
             estado = "q6"
+
+        # Doble slash
         elif estado == "q6" and c == "/":
             estado = "q7"
         elif estado == "q7" and c == "/":
             estado = "q8"
+
+        # Inicio del dominio
         elif estado == "q8" and es_letra_o_digito(c):
             estado = "q9"
+
+        # Segmento del dominio antes del punto
         elif estado == "q9" and (es_letra_o_digito(c) or c == "-"):
             estado = "q9"
         elif estado == "q9" and c == ".":
             estado = "q10"
+
+        # Después del punto debe venir una letra
         elif estado == "q10" and es_letra(c):
             estado = "q11"
+
+        # Segmento después del punto
         elif estado == "q11" and (es_letra_o_digito(c) or c == "-"):
             estado = "q11"
+
+        # Permite dominios compuestos como uq.edu.co
         elif estado == "q11" and c == ".":
             estado = "q10"
+
         else:
             return False
 
@@ -263,8 +330,9 @@ def validar_url(w):
 
 
 # -------------------------------------------------------------
-# Función auxiliar para clasificar una cadena completa.
+# Clasificación de lexemas.
 # Se usa en el analizador léxico y en la interfaz.
+# El orden evita clasificaciones incorrectas.
 # -------------------------------------------------------------
 def clasificar_lexema(w):
     if validar_url(w):
@@ -273,12 +341,12 @@ def clasificar_lexema(w):
         return "CORREO"
     if validar_codigo(w):
         return "CODIGO_INSTITUCIONAL"
-    if validar_fecha(w):
-        return "FECHA"
     if validar_telefono(w):
         return "TELEFONO"
     if validar_placa(w):
         return "PLACA"
+    if validar_fecha(w):
+        return "FECHA"
     return "DESCONOCIDO"
 
 
@@ -295,4 +363,5 @@ def validar_por_categoria(categoria, valor):
         return validar_correo(valor)
     if categoria == "URL":
         return validar_url(valor)
+
     return False
