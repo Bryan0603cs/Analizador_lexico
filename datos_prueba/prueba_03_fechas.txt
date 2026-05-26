@@ -1,0 +1,23 @@
+Pruebas especificas de fechas.
+
+Fechas aceptadas:
+01/01/2025
+15/05/2026
+28/02/2026
+30/04/2026
+31/12/2030
+31/08/2026
+
+Fechas rechazadas:
+00/01/2026
+32/01/2026
+40/15/2026
+31/04/2026
+30/02/2026
+29/02/2026
+15-05-2026
+15052026
+15/5/2026
+1/05/2026
+
+Texto final con fecha valida dentro de una oracion: La entrega sera el 15/05/2026 en la universidad.

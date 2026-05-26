@@ -1,0 +1,16 @@
+Reporte institucional de patrones encontrados.
+
+En la primera linea aparece el correo soporte@uq.edu.co y el telefono 3104567890.
+En la segunda linea aparece la placa QWE001 y el codigo UQ-2026-001.
+En la tercera linea aparece la URL https://www.uq.edu.co y la fecha 28/02/2026.
+
+Tambien se incluyen datos no validos:
+correo malo ana@uq
+telefono malo 31045678901
+placa mala abc123
+codigo malo UQ-26-001
+url mala http:/uq.edu
+fecha mala 31/04/2026
+
+Cierre del reporte:
+Correo alterno contacto@empresa.com, telefono alterno 3001234567, placa alterna XYZ987, codigo alterno UQ-2025-123 y sitio alterno http://uq.edu.

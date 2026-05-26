@@ -1,0 +1,18 @@
+Texto con datos validos e invalidos.
+
+Correo valido: ana23@uq.edu.co.
+Correo invalido: ana@.com.
+Otro correo invalido: ana@@uq.edu.
+Telefono valido: 3104567890.
+Telefono invalido: 2104567890.
+Telefono incompleto: 31045.
+Placa valida: ABC123.
+Placa invalida: AB1234.
+Placa con guion invalida: ABC-123.
+Codigo valido: UQ-2026-001.
+Codigo invalido: 2026-UQ-001.
+URL valida: https://www.uq.edu.co.
+URL invalida: ftp://uq.edu.
+URL incompleta: https://uq.
+Fecha valida: 30/04/2026.
+Fecha invalida: 31/04/2026.

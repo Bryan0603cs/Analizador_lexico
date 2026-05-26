@@ -1,0 +1,14 @@
+Prueba con signos de puntuacion alrededor de los lexemas.
+
+Datos entre comas: ana23@uq.edu.co, 3104567890, ABC123, UQ-2026-001, https://www.uq.edu.co.
+Datos entre parentesis: (contacto@empresa.com) (3001234567) (QWE001) (UQ-2025-123) (http://uq.edu).
+Datos con punto final: maria_2026@uq.edu. 3219876543. XYZ987. UQ-2030-999. https://portal.uq.edu.co.
+Datos con dos puntos: correo: ana23@uq.edu.co telefono: 3104567890 placa: ABC123 codigo: UQ-2026-001 sitio: https://www.uq.edu.co
+
+Datos que deben rechazarse:
+correo: @uq.edu
+telefono: 2104567890
+placa: A1B2C3
+codigo: UQ2026001
+url: www.uq.edu.co
+fecha: 30/02/2026

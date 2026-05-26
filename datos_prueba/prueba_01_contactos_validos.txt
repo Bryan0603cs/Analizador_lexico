@@ -1,0 +1,6 @@
+Registro de estudiantes activos.
+
+La estudiante Ana tiene correo ana23@uq.edu.co, telefono 3104567890, placa ABC123, codigo UQ-2026-001 y sitio https://www.uq.edu.co.
+El estudiante Carlos tiene correo contacto@empresa.com, telefono 3001234567, placa QWE001, codigo UQ-2025-123 y pagina http://uq.edu.
+La estudiante Maria registro el correo maria_2026@uq.edu, telefono 3219876543, placa XYZ987, codigo UQ-2030-999 y sitio https://portal.uq.edu.co.
+Fecha de revision del archivo: 15/05/2026.
